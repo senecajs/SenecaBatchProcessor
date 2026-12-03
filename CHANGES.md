@@ -16,6 +16,9 @@ history.
   (`seneca.valid`) instead of the `gubu` package (B1). Its behaviour is
   unchanged.
 - Removed an unused read of the deprecated `seneca.util.deepextend` (D2).
+- The catch-all match of a `where` entry (`'*'`) is registered as the empty
+  pattern `{}`. It was the empty string, which patrun 8, the router of
+  Seneca 4.0.0, refuses, so the plugin failed to load.
 - The tests load plugins by their full names, such as `@seneca/entity` (B14),
   and no longer use `promisify` (D4). They use `@seneca/batch-monitor`
   `^0.1.0`.
