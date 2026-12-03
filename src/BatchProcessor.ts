@@ -243,7 +243,7 @@ function BatchProcessor(this: any, options: BatchProcessorOptionsFull) {
         // console.log(message_pattern, pattern)
         // console.log('match: ', match)
         let workflow: WorkFlow = match[message_pattern]
-        let pat_out = ALL == message_pattern ? '' : Jsonic(message_pattern)
+        let pat_out = ALL == message_pattern ? {} : Jsonic(message_pattern)
         let matcherInst = wheres.find(pattern) || new Matcher(new Patrun({ gex: true }))
         // console.log('workflow: ', workflow)
         let parsed = parseWorkflow(workflow, options)
