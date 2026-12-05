@@ -1,5 +1,8 @@
 /* Copyright © 2025 Seneca Project Contributors, MIT License. */
 
+import { describe, test } from 'node:test'
+import assert from 'node:assert/strict'
+
 import Seneca from 'seneca'
 // import SenecaMsgTest from 'seneca-msg-test'
 // import { Maintain } from '@seneca/maintain'
@@ -11,7 +14,7 @@ import BatchMonitor from '@seneca/batch-monitor'
 
 describe('BatchProcessor', () => {
   test('load-plugin', async () => {
-    expect(BatchProcessorDoc).toBeDefined()
+    assert.notEqual(BatchProcessorDoc, undefined)
     const seneca = Seneca({ legacy: false })
     .test()
     .use('@seneca/entity')
@@ -19,7 +22,7 @@ describe('BatchProcessor', () => {
 
     await seneca.ready()
 
-    expect(seneca.export('BatchProcessor')).toBeDefined()
+    assert.notEqual(seneca.export('BatchProcessor'), undefined)
 
     await seneca.close()
   })
@@ -105,11 +108,11 @@ describe('BatchProcessor', () => {
       const b03 = seneca.export('BatchProcessor/b03')
       const b04 = seneca.export('BatchProcessor/b04')
       
-      expect(b01).toBeDefined()
-      expect(b02).toBeDefined()
+      assert.notEqual(b01, undefined)
+      assert.notEqual(b02, undefined)
       
-      expect(b03).toBeUndefined()
-      expect(b04).toBeUndefined()
+      assert.equal(b03, undefined)
+      assert.equal(b04, undefined)
     })
 
     test("Whence found per instance", async () => {
@@ -122,9 +125,9 @@ describe('BatchProcessor', () => {
       const b02 = seneca.export('BatchProcessor/b02')
 
 
-      let out, ctx
+      let out: any, ctx: any
 
-      seneca.message('aim:foo,color:red', async function(msg) {
+      seneca.message('aim:foo,color:red', async function(this: any, msg: any) {
         out = { ok: true, planet: 'mars' }
         ctx = { place: { order: 1 } }
         
@@ -140,7 +143,7 @@ describe('BatchProcessor', () => {
       // console.log('out: ', out, ctx.result$)
       
       
-      expect(ctx.result$).toEqual([
+      assert.deepEqual(ctx.result$, [
         {
           ok: true,
           whence: {
@@ -157,10 +160,10 @@ describe('BatchProcessor', () => {
         }
       ])
 
-      expect(out.run).toBeDefined()
-      expect(out.batch).toBeDefined()
+      assert.notEqual(out.run, undefined)
+      assert.notEqual(out.batch, undefined)
       
-      seneca.message('aim:zoo1,color:blue', async function(msg) {
+      seneca.message('aim:zoo1,color:blue', async function(this: any, msg: any) {
         out = { ok: true, planet: 'mars' }
         ctx = { place: { order: 1 } }
         
@@ -176,7 +179,7 @@ describe('BatchProcessor', () => {
       // console.log('out: ', out, ctx.result$)
       
       
-      expect(ctx.result$).toEqual([
+      assert.deepEqual(ctx.result$, [
         {
           ok: true,
           whence: {
@@ -193,8 +196,8 @@ describe('BatchProcessor', () => {
         }
       ])
 
-      expect(out.run).toBeDefined()
-      expect(out.batch).toBeDefined()
+      assert.notEqual(out.run, undefined)
+      assert.notEqual(out.batch, undefined)
 
     })
     
@@ -208,9 +211,9 @@ describe('BatchProcessor', () => {
       const b02 = seneca.export('BatchProcessor/b02')
 
 
-      let out, ctx, err = undefined
+      let out: any, ctx: any, err: any = undefined
 
-      seneca.message('aim:foo,color:red', async function(msg) {
+      seneca.message('aim:foo,color:red', async function(this: any, msg: any) {
         out = { ok: true, planet: 'mars' }
         ctx = { place: { order: 1 } }
         
@@ -232,15 +235,15 @@ describe('BatchProcessor', () => {
       // console.log('out: ', out, ctx.result$)
       // console.log('ctx::: ', ctx.result$.length)
       
-      expect(err).toBeDefined()
-      expect(ctx.result$.length).toEqual(0)
+      assert.notEqual(err, undefined)
+      assert.equal(ctx.result$.length, 0)
 
-      expect(out.run).toBeUndefined()
-      expect(out.batch).toBeUndefined()
+      assert.equal(out.run, undefined)
+      assert.equal(out.batch, undefined)
       
       err = undefined
       
-      seneca.message('aim:zoo1,color:blue', async function(msg) {
+      seneca.message('aim:zoo1,color:blue', async function(this: any, msg: any) {
         out = { ok: true, planet: 'mars' }
         ctx = { place: { order: 1 } }
         
@@ -259,11 +262,11 @@ describe('BatchProcessor', () => {
       
       // console.log('out: ', out, ctx.result$)
       
-      expect(err).toBeDefined()
-      expect(ctx.result$.length).toEqual(0)
+      assert.notEqual(err, undefined)
+      assert.equal(ctx.result$.length, 0)
 
-      expect(out.run).toBeUndefined()
-      expect(out.batch).toBeUndefined()
+      assert.equal(out.run, undefined)
+      assert.equal(out.batch, undefined)
 
     })
 
@@ -307,9 +310,9 @@ describe('BatchProcessor', () => {
 
     const b01 = seneca.export('BatchProcessor/b01')
 
-    let out, ctx
+    let out: any, ctx: any
 
-    seneca.message('aim:foo,color:red', async function(msg) {
+    seneca.message('aim:foo,color:red', async function(this: any, msg: any) {
       out = { ok: true, planet: 'mars' }
       ctx = { place: { order: 1 } }
 
@@ -327,8 +330,7 @@ describe('BatchProcessor', () => {
     await wait(111)
 
     // console.dir(workflow, { depth: null })
-    expect(JSON.stringify(workflow)).toEqual(
-      JSON.stringify({
+    assert.equal(JSON.stringify(workflow), JSON.stringify({
         whence: {
           aim: 'foo',
           color: 'red',
@@ -348,8 +350,8 @@ describe('BatchProcessor', () => {
           }
         ]
       }))
-      expect(workflow.run).toBeInstanceOf(Function)
-      expect(ctx.result$).toEqual([
+      assert.ok(workflow.run instanceof Function)
+      assert.deepEqual(ctx.result$, [
         {
           ok: true,
           whence: {
@@ -366,8 +368,8 @@ describe('BatchProcessor', () => {
         }
       ])
 
-      expect(out.run).toBeDefined()
-      expect(out.batch).toBeDefined()
+      assert.notEqual(out.run, undefined)
+      assert.notEqual(out.batch, undefined)
 
   })
 
@@ -432,9 +434,9 @@ describe('BatchProcessor', () => {
 
       let batch = seneca.BatchMonitor('b0', 'r0')
 
-      let out, ctx
+      let out: any, ctx: any
 
-      seneca.message('aim:foo,color:red', async function(msg) {
+      seneca.message('aim:foo,color:red', async function(this: any, msg: any) {
         let bme = await batch.entry('episode', 'ingest', 'e0', { podcast_id: 'p0' })
 
         // NOTE: Should match "ok: true" but is essentially ignored according to the configuration.
@@ -450,7 +452,7 @@ describe('BatchProcessor', () => {
       let { workflow } = await seneca.post('aim:foo,color:red')
       // console.dir(workflow, {depth: null})
 
-      expect(JSON.stringify(workflow)).toEqual(JSON.stringify({
+      assert.equal(JSON.stringify(workflow), JSON.stringify({
         whence: {
           aim: 'foo',
           color: 'red',
@@ -470,7 +472,7 @@ describe('BatchProcessor', () => {
           }
         ]
       }))
-      expect(workflow.run).toBeInstanceOf(Function)
+      assert.ok(workflow.run instanceof Function)
       // NOTE: Workflow can be processed via run but "process" below is recommeded since json can't serialize functions
       // out = await workflow.run()
 
@@ -485,9 +487,9 @@ describe('BatchProcessor', () => {
 
       // await wait(111)
 
-      expect(report.td.line.e0).toBeTruthy()
-      expect(report.td.line.e0.step.ingest.state).toEqual('done')
-      expect(ctx.result$).toEqual([
+      assert.ok(report.td.line.e0)
+      assert.equal(report.td.line.e0.step.ingest.state, 'done')
+      assert.deepEqual(ctx.result$, [
         {
           ok: true,
           whence: {
@@ -504,8 +506,8 @@ describe('BatchProcessor', () => {
         }
       ])
 
-      expect(out.run).toBeDefined()
-      expect(out.batch).toBeDefined()
+      assert.notEqual(out.run, undefined)
+      assert.notEqual(out.batch, undefined)
 
     })
 
@@ -518,9 +520,9 @@ describe('BatchProcessor', () => {
 
       let batch = seneca.BatchMonitor('b0', 'r0')
 
-      let out, ctx
+      let out: any, ctx: any
 
-      seneca.message('aim:foo,color:red', async function(msg) {
+      seneca.message('aim:foo,color:red', async function(this: any, msg: any) {
         let bme = await batch.entry('episode', 'ingest', 'e0', { podcast_id: 'p0' })
 
         out = { ok: false, why: 'failed' }
@@ -535,7 +537,7 @@ describe('BatchProcessor', () => {
       let { workflow } = await seneca.post('aim:foo,color:red')
       // console.dir(workflow, {depth: null})
 
-      expect(JSON.stringify(workflow)).toEqual(JSON.stringify({
+      assert.equal(JSON.stringify(workflow), JSON.stringify({
         whence: {
           aim: 'foo',
           color: 'red',
@@ -558,7 +560,7 @@ describe('BatchProcessor', () => {
           }
         ]
       }))
-      expect(workflow.run).toBeInstanceOf(Function)
+      assert.ok(workflow.run instanceof Function)
 
       out = await b01.process_workflow(workflow, ctx, out)
 
@@ -570,9 +572,9 @@ describe('BatchProcessor', () => {
 
       // await wait(111)
 
-      expect(report.td.line.e0).toBeTruthy()
-      expect(report.td.line.e0.step.ingest.state).toEqual('fail')
-      expect(ctx.result$).toEqual([
+      assert.ok(report.td.line.e0)
+      assert.equal(report.td.line.e0.step.ingest.state, 'fail')
+      assert.deepEqual(ctx.result$, [
         {
           ok: false,
           whence: {
@@ -580,8 +582,8 @@ describe('BatchProcessor', () => {
           }
         }
       ])
-      expect(out.run).toBeDefined()
-      expect(out.batch).toBeDefined()
+      assert.notEqual(out.run, undefined)
+      assert.notEqual(out.batch, undefined)
 
     })
 
@@ -594,9 +596,9 @@ describe('BatchProcessor', () => {
 
       let batch = seneca.BatchMonitor('b0', 'r0')
 
-      let out, ctx
+      let out: any, ctx: any
 
-      seneca.message('aim:foo,color:red', async function(msg) {
+      seneca.message('aim:foo,color:red', async function(this: any, msg: any) {
         let bme = await batch.entry('episode', 'ingest', 'e0', { podcast_id: 'p0' })
 
         out = { nomatch: null }
@@ -612,7 +614,7 @@ describe('BatchProcessor', () => {
       let { workflow } = await seneca.post('aim:foo,color:red')
       // console.dir(workflow, {depth: null})
 
-      expect(JSON.stringify(workflow)).toEqual(JSON.stringify({
+      assert.equal(JSON.stringify(workflow), JSON.stringify({
         whence: {
           aim: 'foo',
           color: 'red',
@@ -625,7 +627,7 @@ describe('BatchProcessor', () => {
         },
         send: []
       }))
-      expect(workflow.run).toBeInstanceOf(Function)
+      assert.ok(workflow.run instanceof Function)
 
       /// OR, INSTEAD OF run: out = await process_workflow(workflow, ctx, out)
 
@@ -637,12 +639,12 @@ describe('BatchProcessor', () => {
 
       // await wait(111)
 
-      expect(report.td.line.e0).toBeTruthy()
-      expect(report.td.line.e0.step.ingest.state).toEqual('fail')
-      expect(ctx.result$.length).toEqual(0)
+      assert.ok(report.td.line.e0)
+      assert.equal(report.td.line.e0.step.ingest.state, 'fail')
+      assert.equal(ctx.result$.length, 0)
 
-      expect(out.run).toBeDefined()
-      expect(out.batch).toBeDefined()
+      assert.notEqual(out.run, undefined)
+      assert.notEqual(out.batch, undefined)
 
     })
 
@@ -709,9 +711,9 @@ describe('BatchProcessor', () => {
 
       let batch = seneca.BatchMonitor('b0', 'r0')
 
-      let out, ctx
+      let out: any, ctx: any
 
-      seneca.message('aim:foo,color:red', async function(msg) {
+      seneca.message('aim:foo,color:red', async function(this: any, msg: any) {
         let bme = await batch.entry('episode', 'ingest', 'e0', { podcast_id: 'p0' })
 
         // NOTE: Should match "ok: true" but is essentially ignored according to the configuration.
@@ -736,9 +738,9 @@ describe('BatchProcessor', () => {
 
       // await wait(111)
 
-      expect(report.td.line.e0).toBeTruthy()
-      expect(report.td.line.e0.step.ingest.state).toEqual('done')
-      expect(ctx.result$).toEqual([
+      assert.ok(report.td.line.e0)
+      assert.equal(report.td.line.e0.step.ingest.state, 'done')
+      assert.deepEqual(ctx.result$, [
         {
           ok: true,
           whence: {
@@ -755,8 +757,8 @@ describe('BatchProcessor', () => {
         }
       ])
 
-      expect(out.run).toBeDefined()
-      expect(out.batch).toBeDefined()
+      assert.notEqual(out.run, undefined)
+      assert.notEqual(out.batch, undefined)
 
     })
 
@@ -814,9 +816,9 @@ describe('BatchProcessor', () => {
 
       let batch = seneca.BatchMonitor('b0', 'r0')
 
-      let out, ctx
+      let out: any, ctx: any
 
-      seneca.message('aim:zoo', async function(msg, meta) {   
+      seneca.message('aim:zoo', async function(this: any, msg: any, meta: any) {   
         console.log('aim: zoo - zoo_meta: ', meta.custom)
 
         return {
@@ -831,7 +833,7 @@ describe('BatchProcessor', () => {
         }
       })
 
-      seneca.message('aim:foo,color:red', async function(msg) {
+      seneca.message('aim:foo,color:red', async function(this: any, msg: any) {
         let bme = await batch.entry('episode', 'ingest', 'e0', { podcast_id: 'p0' })
 
         // NOTE: Should match "ok: true" but is essentially ignored according to the configuration.
@@ -859,9 +861,9 @@ describe('BatchProcessor', () => {
 
       // await wait(111)
 
-      expect(report.td.line.e0).toBeTruthy()
-      expect(report.td.line.e0.step.ingest.state).toEqual('done')
-      expect(ctx.result$).toEqual([
+      assert.ok(report.td.line.e0)
+      assert.equal(report.td.line.e0.step.ingest.state, 'done')
+      assert.deepEqual(ctx.result$, [
         {
           ok: true,
           planet: "mars",
@@ -876,8 +878,8 @@ describe('BatchProcessor', () => {
         }
       ])
 
-      expect(out.run).toBeDefined()
-      expect(out.batch).toBeDefined()
+      assert.notEqual(out.run, undefined)
+      assert.notEqual(out.batch, undefined)
 
     })
 
@@ -889,9 +891,9 @@ describe('BatchProcessor', () => {
 
       let batch = seneca.BatchMonitor('b0', 'r0')
 
-      let out, ctx
+      let out: any, ctx: any
 
-      seneca.message('aim:foo,color:red', async function(msg) {
+      seneca.message('aim:foo,color:red', async function(this: any, msg: any) {
         let bme = await batch.entry('episode', 'ingest', 'e0', { podcast_id: 'p0' })
 
         out = { ok: false, why: 'failed' }
@@ -914,9 +916,9 @@ describe('BatchProcessor', () => {
 
       // await wait(111)
 
-      expect(report.td.line.e0).toBeTruthy()
-      expect(report.td.line.e0.step.ingest.state).toEqual('fail')
-      expect(ctx.result$).toEqual([
+      assert.ok(report.td.line.e0)
+      assert.equal(report.td.line.e0.step.ingest.state, 'fail')
+      assert.deepEqual(ctx.result$, [
         {
           ok: false,
           whence: {
@@ -924,8 +926,8 @@ describe('BatchProcessor', () => {
           }
         }
       ])
-      expect(out.run).toBeDefined()
-      expect(out.batch).toBeDefined()
+      assert.notEqual(out.run, undefined)
+      assert.notEqual(out.batch, undefined)
 
     })
 
@@ -938,9 +940,9 @@ describe('BatchProcessor', () => {
 
       let batch = seneca.BatchMonitor('b0', 'r0')
 
-      let out, ctx
+      let out: any, ctx: any
 
-      seneca.message('aim:foo,color:red', async function(msg) {
+      seneca.message('aim:foo,color:red', async function(this: any, msg: any) {
         let bme = await batch.entry('episode', 'ingest', 'e0', { podcast_id: 'p0' })
 
         out = { nomatch: null }
@@ -962,12 +964,12 @@ describe('BatchProcessor', () => {
 
       // await wait(111)
 
-      expect(report.td.line.e0).toBeTruthy()
-      expect(report.td.line.e0.step.ingest.state).toEqual('fail')
-      expect(ctx.result$.length).toEqual(0)
+      assert.ok(report.td.line.e0)
+      assert.equal(report.td.line.e0.step.ingest.state, 'fail')
+      assert.equal(ctx.result$.length, 0)
 
-      expect(out.run).toBeDefined()
-      expect(out.batch).toBeDefined()
+      assert.notEqual(out.run, undefined)
+      assert.notEqual(out.batch, undefined)
 
     })
 
@@ -1034,9 +1036,9 @@ describe('BatchProcessor', () => {
 
       const b01 = seneca.export('BatchProcessor/b01')
 
-      let out, ctx
+      let out: any, ctx: any
 
-      seneca.message('aim:foo,color:red', async function(msg) {
+      seneca.message('aim:foo,color:red', async function(this: any, msg: any) {
         // NOTE: This eval injection should throw an exception and terminate the test
         out = { ok: true, planet: 'eval("__nonexistent_function(1)")', ddddd: 1, dd: 2 }
         ctx = { place: { order: 1 } }
@@ -1052,7 +1054,7 @@ describe('BatchProcessor', () => {
       // console.dir(workflow, {depth: null})
 
       // Make sure eval is treated as a "literal" string
-      expect(JSON.stringify(workflow)).toEqual(JSON.stringify({
+      assert.equal(JSON.stringify(workflow), JSON.stringify({
         whence: {
           aim: 'foo',
           color: 'red',
@@ -1086,7 +1088,7 @@ async function wait(t: number = 11) {
 }
 
 
-function makeSeneca(opts: any = {}) {
+function makeSeneca(opts: any = {}): any {
   const seneca = Seneca({ legacy: false })
   .test()
   .use('@seneca/entity')
@@ -1107,13 +1109,13 @@ function makeSeneca(opts: any = {}) {
     }
   })
 
-  seneca.message('aim:bar', async function(msg, meta) {   
+  seneca.message('aim:bar', async function(this: any, msg: any, meta: any) {   
     // console.log('meta: ', meta.custom)
     return { ok: true, whence: { aim: 'bar', color: msg.color } }
 
   })
 
-  seneca.message('aim:monitor', async function(msg) {
+  seneca.message('aim:monitor', async function(this: any, msg: any) {
     return { ok: false, whence: { aim: 'monitor' } }
   })
 

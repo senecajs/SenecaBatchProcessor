@@ -25,3 +25,10 @@ history.
 - `prepublishOnly` runs the build. `repository.url` uses `git+https`, and
   `publishConfig.access` is `public`.
 - The README describes the plugin and gives a Seneca 4 install line.
+- Tests run on the Node.js test runner (`node:test`) with
+  `node:assert/strict` instead of jest 29. They stay in TypeScript:
+  `npm test` compiles them with `src/` into `dist-test/` (`tsc -p test`,
+  ignored by git) and runs them with a coverage report of `src/`, with no
+  threshold. The 14 tests are the same. jest, `@types/jest`, esbuild,
+  esbuild-jest, `jest.config.js` and the `test-watch` script are removed.
+  The repository has an `.nvmrc` that selects Node.js 24.

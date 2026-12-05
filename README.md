@@ -188,4 +188,17 @@ Review the [unit tests](test/BatchProcessor.test.ts) for more examples.
 
 ## Contributing
 
+The tests run on the Node.js test runner (`node:test`) with
+`node:assert/strict`, on Node.js 24 or later (`.nvmrc` selects 24):
+
+```sh
+npm install
+npm test
+```
+
+The tests are TypeScript. `npm test` compiles them with `src/` into
+`dist-test/` with `tsc -p test`, runs them and prints a coverage report
+of `src/`. Run the tests whose names match a pattern with
+`TEST_PATTERN='Process in one go' npm run test-some`.
+
 ## Background
